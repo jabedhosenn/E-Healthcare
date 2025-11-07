@@ -60,7 +60,7 @@
 
                 <div class="mt-4">
                     <div class="text-white d-flex justify-content-center links">
-                        Don't have an account? <a href="{{ route('register') }}" class="text-warning">Sign Up</a>
+                        Don't have an account? <a href="{{ route('register') }}" class="text-warning"> Sign Up</a>
                     </div>
                     <div class="d-flex justify-content-center links">
                         <a href="#" class="text-warning">Forgot your password?</a>
