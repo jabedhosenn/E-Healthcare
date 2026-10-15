@@ -1,66 +1,173 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# E-Healthcare
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A web-based healthcare management application developed as my **University Final-Year Project** using Laravel and PHP. The project aims to organize healthcare-related workflows through a centralized platform.
 
-## About Laravel
+## Overview
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The E-Healthcare Management System is designed to support the digital management of healthcare services. It uses Laravel's MVC architecture and a database-driven backend to organize application logic, user access, and healthcare-related information as my final year project at university. It connects patients and doctors online and includes role-based access and Zoom video meetings.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+This project demonstrates my practical knowledge of full-stack web development, backend development, authentication, access control, database integration, and application architecture.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Key Features
 
-## Learning Laravel
+- **User Authentication** — Manage authenticated access to the application.
+- **Role-Based Access Control** — Support permission-based access using Spatie Laravel Permission.
+- **Healthcare Management** — Organize healthcare-related information and workflows.
+- **API Authentication** — Use Laravel Sanctum and JWT-related packages for authentication needs.
+- **Video Consultation Integration** — Includes the Zoom integration package for supported video consultation workflows.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+*Note: Confirm that each feature is implemented and working in the application before publishing this list.*
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Technology Stack
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Category | Technologies |
+|---|---|
+| Backend | PHP 8.1+, Laravel 10 |
+| Frontend | Blade, JavaScript, Tailwind CSS, CSS, HTML |
+| Database | MySQL |
+| Authentication | Laravel Sanctum, JWT package |
+| Access Control | Spatie Laravel Permission |
+| Video Integration | Zoom Laravel package |
+| Dependency Management | Composer, npm |
+| Development Tools | Git, GitHub, Visual Studio Code |
 
-## Laravel Sponsors
+## Installation and Setup
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Prerequisites
 
-### Premium Partners
+Install the following tools before setting up the project:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+- PHP 8.1 or compatible version
+- Composer
+- Node.js and npm
+- MySQL
+- Git
 
-## Contributing
+### 1. Clone the Repository
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+git clone https://github.com/jabedhosenn/E-Healthcare.git
+cd E-Healthcare
+```
 
-## Code of Conduct
+### 2. Install Dependencies
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+composer install
+npm install
+```
 
-## Security Vulnerabilities
+### 3. Configure Environment Variables
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Create your environment file:
 
-## License
+```bash
+cp .env.example .env
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+On Windows Command Prompt, you can use:
+
+```cmd
+copy .env.example .env
+```
+
+Generate the application key:
+
+```bash
+php artisan key:generate
+```
+
+### 4. Configure the Database
+
+Create a database in MySQL and update the database settings in your `.env` file:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=your_database_name
+DB_USERNAME=your_database_username
+DB_PASSWORD=your_database_password
+```
+
+Replace the example values with your local database credentials.
+
+### 5. Run Database Migrations
+
+```bash
+php artisan migrate
+```
+
+If the project requires seed data, run the appropriate seeders after reviewing the database seeding files.
+
+### 6. Build Frontend Assets
+
+For development:
+
+```bash
+npm run dev
+```
+
+Alternatively, create a production build:
+
+```bash
+npm run build
+```
+
+### 7. Start the Application
+
+Open a separate terminal and run:
+
+```bash
+php artisan serve
+```
+
+Visit the local URL displayed in the terminal, usually `http://127.0.0.1:8000`.
+
+> **Configuration note:** Check the project's `.env.example`, migrations, seeders, and service configuration before running the application. Zoom credentials or other external service settings may be required if those integrations are enabled.
+
+## Project Structure
+
+```text
+E-Healthcare/
+├── app/          # Application logic, models and controllers
+├── bootstrap/    # Framework bootstrapping
+├── config/       # Application configuration
+├── database/     # Migrations, factories and seeders
+├── public/       # Public assets and application entry point
+├── resources/    # Views and frontend resources
+├── routes/       # Application routes
+├── storage/      # Logs and generated application files
+├── tests/        # Automated tests
+├── composer.json # PHP dependencies and scripts
+└── package.json  # Frontend dependencies and scripts
+```
+
+## Learning Outcomes
+
+Through this final-year project, I worked with concepts related to:
+
+- Laravel MVC application development
+- Backend logic and database integration
+- Authentication and permission management
+- Third-party package integration
+- Environment configuration and dependency management
+- Git-based version control
+
+## Future Improvements
+
+- Improve automated testing and error handling.
+- Strengthen access control and data validation.
+- Improve responsive UI and accessibility.
+- Expand healthcare workflow automation and reporting.
+
+## Author
+
+**Jabed Hosen**
+
+- GitHub: [@jabedhosenn](https://github.com/jabedhosenn)
+- Project Repository: [E-Healthcare](https://github.com/jabedhosenn/E-Healthcare)
+
+---
+
+*Developed as a University Final-Year Project.*
